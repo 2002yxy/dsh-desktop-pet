@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { platform } from 'node:process'
 import { dirname, join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -6,6 +6,13 @@ import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const canonicalLogo = readFileSync(resolve(root, '../ui-primitives/src/FishLogo.tsx'), 'utf8')
+const pathData = canonicalLogo.match(/<path d="([^"]+)" fill="currentColor"\/>/u)?.[1]
+if (pathData === undefined) throw new Error('canonical DeepSeek whale path was not found')
+const artwork = resolve(root, 'native/assets/deepseek-whale.svg')
+mkdirSync(dirname(artwork), { recursive: true })
+writeFileSync(artwork, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23.16 17.04"><path d="${pathData}" fill="#000"/></svg>\n`)
+
 if (platform !== 'darwin') process.exit(0)
 
 const source = resolve(root, 'native/macos/DeepSeekPet.swift')

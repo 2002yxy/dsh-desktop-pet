@@ -4,7 +4,7 @@ import type { PropsLocale, PropsRuntime, PropsStore } from '@deepseek-ai/dsh-cli
 import type { InjectFace } from '@deepseek-ai/dsh-client-ui-slots'
 import { PetImageError, readPetImage, type PetImageErrorCode } from './image-file.ts'
 import { PetVisual } from './PetVisual.tsx'
-import type { createPetStore, CustomPet, CustomPetImage, PetMotion } from './store.ts'
+import { customPetsOf, type createPetStore, type CustomPet, type CustomPetImage, type PetMotion } from './store.ts'
 import { DEFAULT_PET_PRESET_ID, type PetPresetId } from '../presets.ts'
 import type { PetLocaleKey } from './locales.ts'
 import css from './PetSettingsTab.module.css'
@@ -30,6 +30,7 @@ const PRESET_DESCRIPTION_BY_ID: Readonly<Record<PetPresetId, PetLocaleKey>> = {
 
 export type PetSettingsTabProps =
   Omit<PropsRuntime<'settings.plugins.tab'>, 'close'>
+  & { close?: () => void }
   & PropsLocale<'pet'>
   & PropsStore<ReturnType<typeof createPetStore>>
   & InjectFace<PetSettingsInjected>
@@ -40,7 +41,7 @@ export interface PetSettingsInjected {
 }
 
 /** Desktop-pet settings page contributed to Settings > Plugins. */
-export function PetSettingsTab({ actions, startCreator, t, useStore }: PetSettingsTabProps) {
+export function PetSettingsTab({ actions, close, startCreator, t, useStore }: PetSettingsTabProps) {
   const state = useStore(value => value)
   const activePresetId = state.presetId ?? DEFAULT_PET_PRESET_ID
   const inputRef = useRef<HTMLInputElement>(null)
@@ -73,7 +74,7 @@ export function PetSettingsTab({ actions, startCreator, t, useStore }: PetSettin
         id: result.id,
         name: draftImage.name.replace(/\.[^.]+$/u, '') || t('customPet'),
         description: t('creatingDescription'),
-        image: draftImage,
+        sourceImage: draftImage,
         status: 'creating',
         size: state.size,
         motion: state.motion,
@@ -82,6 +83,7 @@ export function PetSettingsTab({ actions, startCreator, t, useStore }: PetSettin
       actions.addCustomPet(pet)
       setUploadOpen(false)
       setDraftImage(undefined)
+      close?.()
     } catch {
       setNotice({ key: 'creationFailed', error: true })
     } finally {
@@ -129,11 +131,11 @@ export function PetSettingsTab({ actions, startCreator, t, useStore }: PetSettin
       <section className={css.presetCard}>
         <div className={css.presetList}>
           {PRESETS.map(([presetId, label]) => {
-            const selected = state.customImage === undefined && presetId === activePresetId
+            const selected = state.customSprite === undefined && presetId === activePresetId
             return (
               <div key={presetId} className={css.presetRow} data-selected={selected ? 'true' : undefined}>
                 <span className={css.presetArtwork}>
-                  <PetVisual customImage={undefined} presetId={presetId} size={64} />
+                  <PetVisual presetId={presetId} motion={state.motion} />
                 </span>
                 <span className={css.presetCopy}>
                   <strong>{t(label)}</strong>
@@ -151,12 +153,12 @@ export function PetSettingsTab({ actions, startCreator, t, useStore }: PetSettin
               </div>
             )
           })}
-          {state.customPets.map((pet) => {
+          {customPetsOf(state).map((pet) => {
             const selected = pet.status === 'ready' && state.activeCustomPetId === pet.id
             return (
               <div key={pet.id} className={css.presetRow} data-selected={selected ? 'true' : undefined}>
                 <span className={css.presetArtwork}>
-                  <PetVisual customImage={pet.image} size={64} />
+                  <PetVisual customSprite={pet.sprite} previewImage={pet.status === 'ready' ? undefined : pet.sourceImage} motion={state.motion} />
                 </span>
                 <span className={css.presetCopy}>
                   <strong>{pet.name}</strong>
@@ -207,7 +209,7 @@ export function PetSettingsTab({ actions, startCreator, t, useStore }: PetSettin
       >
         <button type="button" className={css.uploadZone} onClick={() => { inputRef.current?.click() }}>
           <span className={css.uploadPreview}>
-            <PetVisual customImage={draftImage} presetId={activePresetId} size={80} />
+            <PetVisual previewImage={draftImage} presetId={activePresetId} />
           </span>
           <strong>{t('chooseImage')}</strong>
           <span>{t('uploadFormats')}</span>

@@ -5,6 +5,8 @@ import { describe, expect, it } from 'vitest'
 const css = readFileSync(fileURLToPath(new URL('../src/client/PetOverlay.module.css', import.meta.url)), 'utf8')
 const settingsCss = readFileSync(fileURLToPath(new URL('../src/client/PetSettingsTab.module.css', import.meta.url)), 'utf8')
 const settingsSource = readFileSync(fileURLToPath(new URL('../src/client/PetSettingsTab.tsx', import.meta.url)), 'utf8')
+const visualCss = readFileSync(fileURLToPath(new URL('../src/client/PetVisual.module.css', import.meta.url)), 'utf8')
+const overlaySource = readFileSync(fileURLToPath(new URL('../src/client/PetOverlay.tsx', import.meta.url)), 'utf8')
 
 function declarationBlock(selector: string): string {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -20,11 +22,13 @@ describe('desktop-pet transparent artwork contract', () => {
     expect(declarationBlock('.pet:focus-visible')).toMatch(/outline:\s*none;/u)
   })
 
-  it('animates hover and gives left and right drags opposite directional poses', () => {
-    expect(declarationBlock('.pet:hover')).toMatch(/animation:\s*pet-hover/u)
+  it('plays a Hatch atlas and maps hover and drag to semantic pose rows', () => {
+    expect(visualCss).toMatch(/background-size:\s*800% 900%/u)
+    expect(overlaySource).toContain("hovering ? 'waving'")
+    expect(overlaySource).toContain("? 'running-left'")
+    expect(overlaySource).toContain("? 'running-right'")
     expect(css).toMatch(/data-drag-direction='left'[\s\S]*?rotate\(-9deg\)/u)
     expect(css).toMatch(/data-drag-direction='right'[\s\S]*?rotate\(9deg\)/u)
-    expect(css).toMatch(/@keyframes pet-hover/u)
   })
 })
 

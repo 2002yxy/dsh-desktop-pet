@@ -7,7 +7,7 @@ const pet: CustomPet = {
   id: 'pet-1',
   name: '小绿',
   description: '完成制作的角色',
-  image: { name: 'pet.png', dataUrl: 'data:image/png;base64,AAAA' },
+  sprite: { name: 'pet.webp', dataUrl: 'data:image/webp;base64,AAAA', format: 'hatch-v1' },
   status: 'ready',
   size: 92,
   motion: 'full',
@@ -24,7 +24,7 @@ describe('desktop-pet store', () => {
     store.actions.completeCustomPet(pet)
     expect(store.store.getSnapshot()).toMatchObject({
       activeCustomPetId: 'pet-1',
-      customImage: pet.image,
+      customSprite: pet.sprite,
       size: 92,
       motion: 'full',
     })
@@ -38,5 +38,21 @@ describe('desktop-pet store', () => {
     expect(store.store.getSnapshot().customPets[0]).toMatchObject({ size: 104, motion: 'still' })
     store.actions.setPreset('deepseek-whale')
     expect(store.store.getSnapshot().activeCustomPetId).toBeUndefined()
+  })
+
+  it('upgrades persisted preferences that predate custom pets on first write', () => {
+    localStorage.setItem('dsh.ui.pet.v1.legacy-pet-state', JSON.stringify({
+      schemaVersion: 2,
+      enabled: true,
+      size: 80,
+      x: 0.92,
+      y: 0.86,
+      motion: 'system',
+      presetId: 'deepseek-whale',
+    }))
+    const store = createPetStore().create('legacy-pet-state')
+
+    expect(() => { store.actions.addCustomPet({ ...pet, status: 'creating' }) }).not.toThrow()
+    expect(store.getSnapshot().customPets).toMatchObject([{ id: 'pet-1', status: 'creating' }])
   })
 })

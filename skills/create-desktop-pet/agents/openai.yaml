@@ -1,6 +1,6 @@
 interface:
   display_name: "Create Desktop Pet"
-  short_description: "Turn a staged image into a polished desktop pet"
-  default_prompt: "Use $create-desktop-pet to inspect my staged image and install it as a custom desktop pet."
+  short_description: "Turn a staged image into a 3D animated desktop pet"
+  default_prompt: "Use $create-desktop-pet to inspect my staged image, hatch all nine animated states, and install it as a custom desktop pet."
 policy:
   allow_implicit_invocation: false

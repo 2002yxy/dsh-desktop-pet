@@ -3,7 +3,7 @@ import { createPetStore } from '../src/client/store.ts'
 import { PET_PRESET_IDS, petPresetAssetUrl } from '../src/presets.ts'
 
 describe('desktop-pet presets', () => {
-  it('ships the default whale plus four transparent raster characters', () => {
+  it('ships five Hatch v1 animated sprite atlases', () => {
     expect(PET_PRESET_IDS).toEqual([
       'deepseek-whale',
       'yellow-heart',
@@ -11,20 +11,23 @@ describe('desktop-pet presets', () => {
       'whale-thinking',
       'whale-white-hug',
     ])
-    expect(petPresetAssetUrl('deepseek-whale')).toBeUndefined()
-    expect(petPresetAssetUrl('whale-thinking')).toBe('/api/desktop-pet-assets/whale-thinking.png')
+    expect(petPresetAssetUrl('deepseek-whale')).toBe('/api/desktop-pet-assets/deepseek-whale-atlas.png')
+    expect(petPresetAssetUrl('whale-thinking')).toBe('/api/desktop-pet-assets/whale-thinking-atlas.png')
   })
 
   it('switches presets, clears custom artwork, and can restore the default', () => {
     const instance = createPetStore().create()
     expect(instance.getSnapshot().enabled).toBe(true)
     expect(instance.getSnapshot().presetId).toBe('deepseek-whale')
-    instance.actions.setCustomImage({ name: 'mine.png', dataUrl: 'data:image/png;base64,AA==' })
+    instance.actions.completeCustomPet({
+      id: 'mine', name: 'mine', description: 'mine', status: 'ready', size: 80, motion: 'system',
+      sprite: { name: 'mine.webp', dataUrl: 'data:image/webp;base64,AA==', format: 'hatch-v1' },
+    })
     instance.actions.setPreset('yellow-heart')
     expect(instance.getSnapshot().presetId).toBe('yellow-heart')
-    expect(instance.getSnapshot().customImage).toBeUndefined()
+    expect(instance.getSnapshot().customSprite).toBeUndefined()
     instance.actions.resetPet()
     expect(instance.getSnapshot().presetId).toBe('deepseek-whale')
-    expect(instance.getSnapshot().customImage).toBeUndefined()
+    expect(instance.getSnapshot().customSprite).toBeUndefined()
   })
 })

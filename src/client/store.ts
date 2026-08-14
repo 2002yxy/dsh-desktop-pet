@@ -7,6 +7,13 @@ export interface CustomPetImage {
   dataUrl: string
 }
 
+/** Installed Hatch v1 8x9 animated spritesheet. */
+export interface CustomPetSprite {
+  name: string
+  dataUrl: string
+  format: 'hatch-v1'
+}
+
 export type PetMotion = 'system' | 'full' | 'still'
 
 /** One user-created character throughout its staged, installed, or failed lifecycle. */
@@ -14,7 +21,8 @@ export interface CustomPet {
   id: string
   name: string
   description: string
-  image: CustomPetImage
+  sourceImage?: CustomPetImage
+  sprite?: CustomPetSprite
   status: 'creating' | 'ready' | 'failed'
   size: number
   motion: PetMotion
@@ -24,16 +32,21 @@ export interface CustomPet {
 
 /** Root-scoped, browser-persisted desktop-pet preferences. */
 export interface PetState {
-  schemaVersion: 2
+  schemaVersion: 3
   enabled: boolean
   size: number
   x: number
   y: number
   motion: PetMotion
   presetId?: PetPresetId
-  customImage?: CustomPetImage
+  customSprite?: CustomPetSprite
   customPets: CustomPet[]
   activeCustomPetId?: string
+}
+
+/** Older persisted preferences predate the custom-pet collection. */
+export function customPetsOf(state: Pick<PetState, 'customPets'>): CustomPet[] {
+  return Array.isArray(state.customPets) ? state.customPets : []
 }
 
 type PetActions = {
@@ -42,7 +55,6 @@ type PetActions = {
   setPosition: (draft: PetState, x: number, y: number) => void
   setMotion: (draft: PetState, motion: PetMotion) => void
   setPreset: (draft: PetState, presetId: PetPresetId) => void
-  setCustomImage: (draft: PetState, image: CustomPetImage) => void
   addCustomPet: (draft: PetState, pet: CustomPet) => void
   completeCustomPet: (draft: PetState, pet: CustomPet) => void
   failCustomPet: (draft: PetState, id: string, error: string) => void
@@ -60,7 +72,7 @@ const normalized = (value: number): number => Math.min(1, Math.max(0, value))
 export function createPetStore(): EngineStoreHandle<PetState, PetActions> {
   return defineStore({
     init: (): PetState => ({
-      schemaVersion: 2,
+      schemaVersion: 3,
       enabled: true,
       size: 80,
       x: DEFAULT_X,
@@ -74,7 +86,7 @@ export function createPetStore(): EngineStoreHandle<PetState, PetActions> {
       setEnabled: (draft, enabled: boolean) => { draft.enabled = enabled },
       setSize: (draft, size: number) => {
         draft.size = Math.min(120, Math.max(56, Math.round(size)))
-        const active = draft.customPets.find(pet => pet.id === draft.activeCustomPetId)
+        const active = customPetsOf(draft).find(pet => pet.id === draft.activeCustomPetId)
         if (active !== undefined) active.size = draft.size
       },
       setPosition: (draft, x: number, y: number) => {
@@ -83,46 +95,44 @@ export function createPetStore(): EngineStoreHandle<PetState, PetActions> {
       },
       setMotion: (draft, motion: PetMotion) => {
         draft.motion = motion
-        const active = draft.customPets.find(pet => pet.id === draft.activeCustomPetId)
+        const active = customPetsOf(draft).find(pet => pet.id === draft.activeCustomPetId)
         if (active !== undefined) active.motion = motion
       },
       setPreset: (draft, presetId: PetPresetId) => {
         draft.presetId = presetId
         delete draft.activeCustomPetId
-        delete draft.customImage
-      },
-      setCustomImage: (draft, image: CustomPetImage) => {
-        draft.customImage = image
-        delete draft.activeCustomPetId
+        delete draft.customSprite
       },
       addCustomPet: (draft, pet: CustomPet) => {
-        draft.customPets = [...draft.customPets.filter(item => item.id !== pet.id), pet]
+        draft.customPets = [...customPetsOf(draft).filter(item => item.id !== pet.id), pet]
       },
       completeCustomPet: (draft, pet: CustomPet) => {
-        draft.customPets = [...draft.customPets.filter(item => item.id !== pet.id), pet]
+        draft.customPets = [...customPetsOf(draft).filter(item => item.id !== pet.id), pet]
         draft.activeCustomPetId = pet.id
-        draft.customImage = pet.image
+        if (pet.sprite === undefined) delete draft.customSprite
+        else draft.customSprite = pet.sprite
         draft.size = pet.size
         draft.motion = pet.motion
       },
       failCustomPet: (draft, id: string, error: string) => {
-        const pet = draft.customPets.find(item => item.id === id)
+        const pet = customPetsOf(draft).find(item => item.id === id)
         if (pet === undefined) return
         pet.status = 'failed'
         pet.error = error
       },
       selectCustomPet: (draft, id: string) => {
-        const pet = draft.customPets.find(item => item.id === id && item.status === 'ready')
+        const pet = customPetsOf(draft).find(item => item.id === id && item.status === 'ready')
         if (pet === undefined) return
         draft.activeCustomPetId = pet.id
-        draft.customImage = pet.image
+        if (pet.sprite === undefined) delete draft.customSprite
+        else draft.customSprite = pet.sprite
         draft.size = pet.size
         draft.motion = pet.motion
       },
       resetPet: (draft) => {
         draft.presetId = DEFAULT_PET_PRESET_ID
         delete draft.activeCustomPetId
-        delete draft.customImage
+        delete draft.customSprite
       },
     },
   })
