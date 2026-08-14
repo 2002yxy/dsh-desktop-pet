@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-一个以 **奶龙** 为核心角色与视觉符号、支持自定义角色的非官方 DeepSeek Harness 社区桌宠插件。除奶龙外，也预置 DeepSeek 小鲸鱼及其他陪伴角色。当前版本是用于收集反馈并持续迭代的早期 Alpha。
+一个以 **奶龙** 为核心角色与视觉符号、支持自定义角色的非官方 DeepSeek Harness 社区桌宠插件。除奶龙外，也预置 DeepSeek 小鲸鱼及其他陪伴角色。
 
 在 macOS 上，插件会启动透明、无边框的 AppKit 原生悬浮桌宠，可跨应用、跨桌面空间移动；在其他平台上，会降级为 Harness 窗口内的透明桌宠。插件同时会在 **设置 > 插件** 中增加“桌宠”页面。
 
@@ -11,13 +11,13 @@
 下载 Release 中的压缩包后，本地安装：
 
 ```sh
-dsh plugin --profile web add ./dsh-desktop-pet-0.1.0-alpha.2.tgz
+dsh plugin --profile web add ./dsh-desktop-pet-0.1.0.tgz
 ```
 
 仓库公开并创建 tag 后，可按固定版本从 GitHub 安装：
 
 ```sh
-dsh plugin --profile web add github:2002yxy/dsh-nailong-desktop-pet#v0.1.0-alpha.2
+dsh plugin --profile web add github:2002yxy/dsh-nailong-desktop-pet#v0.1.0
 ```
 
 建议始终固定 tag，因为 DeepSeek Harness 和本插件都还在快速迭代。如果安装后没有立即出现，请重启 Harness。
@@ -61,7 +61,7 @@ macOS 原生桌宠只显示图形本身，没有方形卡片、选框、标题�
 
 ## 兼容性与限制
 
-- 原生 companion 面向 Apple Silicon 与 Intel 上的 macOS 13+，目前尚未签名或公证。
+- 原生 companion 面向 Apple Silicon 与 Intel 上的 macOS 13+；正式版产物使用 Developer ID 签名、通过 Apple 公证并已 staple，可供 Gatekeeper 离线校验。
 - 其他平台使用 Harness 内降级实现，不能把桌宠拖出 Harness 窗口。
 - 生成式 3D 路径需要另行配置图像生成凭据；未配置时插件会自动产出可用的本地 2.5D 动画结果。
 - 原生模式点击会唤回 Harness，但暂时不能深链到具体 Session。
@@ -70,7 +70,7 @@ macOS 原生桌宠只显示图形本身，没有方形卡片、选框、标题�
 
 ## 社区发布清单
 
-GitHub topic、tag、压缩包、校验值与全新 profile 验证步骤见 [RELEASING.md](RELEASING.md)，版本变化见 [CHANGELOG.md](CHANGELOG.md)。
+GitHub topic、tag、压缩包、校验值与全新 profile 验证步骤见 [RELEASING.md](RELEASING.md)，macOS 凭据配置见 [SIGNING.md](SIGNING.md)，版本变化见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 许可证与名称说明
 
