@@ -1,8 +1,13 @@
 import { accessSync, constants, existsSync, readFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { platform } from 'node:process'
 import { resolve } from 'node:path'
 import sharp from 'sharp'
 
 const root = resolve(import.meta.dirname, '..')
+const manifest = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'))
+const stable = typeof manifest.version === 'string' && !manifest.version.includes('-')
+const app = resolve(root, 'native/macos-universal/DeepSeekPet.app')
 const required = [
   'cordis.patch.yml',
   'lib/index.js',
@@ -12,6 +17,8 @@ const required = [
   'skills/create-desktop-pet/SKILL.md',
   'skills/create-desktop-pet/agents/openai.yaml',
   'scripts/build-preset-sprites.mjs',
+  'scripts/sign-and-notarize.mjs',
+  'SIGNING.md',
 ]
 
 const atlasIds = [
@@ -60,6 +67,25 @@ for (const id of atlasIds) {
       throw new Error(`transparent RGB residue in Hatch v1 atlas: ${id}`)
     }
   }
+}
+
+function verifyCommand(command, args) {
+  const result = spawnSync(command, args, { encoding: 'utf8' })
+  if (result.status === 0) return `${result.stdout}${result.stderr}`
+  throw new Error(`${command} ${args.join(' ')} failed:\n${result.stdout}${result.stderr}`)
+}
+
+if (stable) {
+  if (platform !== 'darwin') throw new Error('stable release signing must be verified on macOS')
+  verifyCommand('codesign', ['--verify', '--deep', '--strict', '--verbose=2', app])
+  const signature = verifyCommand('codesign', ['--display', '--verbose=4', app])
+  if (!signature.includes('Authority=Developer ID Application:')) {
+    throw new Error('stable release is not signed with Developer ID Application')
+  }
+  if (!/flags=.*runtime/u.test(signature)) throw new Error('stable release does not enable Hardened Runtime')
+  if (!signature.includes('Timestamp=')) throw new Error('stable release has no secure signing timestamp')
+  verifyCommand('xcrun', ['stapler', 'validate', app])
+  verifyCommand('spctl', ['--assess', '--type', 'execute', '--verbose=4', app])
 }
 
 process.stdout.write('release payload verified\n')

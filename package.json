@@ -1,7 +1,7 @@
 {
   "name": "dsh-desktop-pet",
   "description": "Unofficial Nailong animated desktop-pet plugin for DeepSeek Harness",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/2002yxy/dsh-nailong-desktop-pet.git"
@@ -51,6 +51,8 @@
   },
   "scripts": {
     "build:native": "node scripts/build-native.mjs",
+    "sign:notarize": "node scripts/sign-and-notarize.mjs",
+    "release:macos": "pnpm run build:native && pnpm run sign:notarize && pnpm run verify:release",
     "verify:release": "node scripts/verify-release.mjs",
     "prepack": "pnpm run verify:release"
   },
@@ -154,12 +156,14 @@
     "src/**/*",
     "scripts/build-native.mjs",
     "scripts/build-preset-sprites.mjs",
+    "scripts/sign-and-notarize.mjs",
     "scripts/verify-release.mjs",
     "cordis.patch.yml",
     "CHANGELOG.md",
     "COMPATIBILITY.md",
     "SECURITY.md",
     "THIRD_PARTY_NOTICES.md",
-    "RELEASING.md"
+    "RELEASING.md",
+    "SIGNING.md"
   ]
 }

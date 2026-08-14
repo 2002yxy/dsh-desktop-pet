@@ -2,7 +2,7 @@
 
 English | [中文](README.zh.md)
 
-An unofficial, customizable **Nailong (奶龙) desktop-pet** community plugin for DeepSeek Harness. Nailong is the lead character and visual identity of the project, with the DeepSeek whale and other companion presets included. This repository is an early Alpha intended for feedback and iterative releases.
+An unofficial, customizable **Nailong (奶龙) desktop-pet** community plugin for DeepSeek Harness. Nailong is the lead character and visual identity of the project, with the DeepSeek whale and other companion presets included.
 
 On macOS, the plugin launches a transparent, borderless AppKit companion that can move across applications and Spaces. On other platforms, it falls back to a transparent pet inside the Harness window. The plugin also adds a **Desktop Pet** page under **Settings > Plugins**.
 
@@ -11,13 +11,13 @@ On macOS, the plugin launches a transparent, borderless AppKit companion that ca
 Download the release archive and install it locally:
 
 ```sh
-dsh plugin --profile web add ./dsh-desktop-pet-0.1.0-alpha.2.tgz
+dsh plugin --profile web add ./dsh-desktop-pet-0.1.0.tgz
 ```
 
 After this repository has been published and tagged, install the pinned GitHub release:
 
 ```sh
-dsh plugin --profile web add github:2002yxy/dsh-nailong-desktop-pet#v0.1.0-alpha.2
+dsh plugin --profile web add github:2002yxy/dsh-nailong-desktop-pet#v0.1.0
 ```
 
 Pinning the tag is strongly recommended because DeepSeek Harness and this plugin are both still evolving. Restart Harness after installation if the plugin does not appear immediately.
@@ -61,7 +61,7 @@ Custom characters and preferences remain local to the current Harness browser pr
 
 ## Compatibility and limitations
 
-- The native companion targets macOS 13+ on Apple Silicon and Intel. It is not yet signed or notarized.
+- The native companion targets macOS 13+ on Apple Silicon and Intel. Stable release artifacts are Developer ID-signed, notarized by Apple, and stapled for offline Gatekeeper verification.
 - Other platforms use the in-Harness fallback and cannot move the pet outside the Harness window.
 - Generated 3D rendering requires a separately configured image-generation credential; otherwise the plugin automatically produces an animated local 2.5D result.
 - Native clicking activates Harness but does not yet deep-link to a specific Session.
@@ -70,7 +70,7 @@ Custom characters and preferences remain local to the current Harness browser pr
 
 ## Community release checklist
 
-The maintainer checklist, GitHub topic, tag, archive, checksum, and clean-profile verification steps are in [RELEASING.md](RELEASING.md). Changes are tracked in [CHANGELOG.md](CHANGELOG.md).
+The maintainer checklist, GitHub topic, tag, archive, checksum, and clean-profile verification steps are in [RELEASING.md](RELEASING.md). macOS credential setup is documented in [SIGNING.md](SIGNING.md). Changes are tracked in [CHANGELOG.md](CHANGELOG.md).
 
 ## License and names
 

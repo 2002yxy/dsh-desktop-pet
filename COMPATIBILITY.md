@@ -1,8 +1,8 @@
 # Compatibility
 
-Alpha 2 targets DeepSeek Harness `0.1.0-rc.5` source builds and the matching `master` plugin APIs as of 2026-08-15. DeepSeek Harness is in developer preview and may introduce breaking plugin changes.
+Version 0.1.0 targets DeepSeek Harness `0.1.0-rc.5` source builds and the matching `master` plugin APIs as of 2026-08-15. DeepSeek Harness is in developer preview and may introduce breaking plugin changes.
 
-| Surface | Alpha support |
+| Surface | v0.1.0 support |
 | --- | --- |
 | macOS 13+, Apple Silicon | Native transparent desktop companion |
 | macOS 13+, Intel | Native transparent desktop companion |

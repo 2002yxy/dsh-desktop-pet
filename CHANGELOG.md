@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0
+
+- Promotes the validated animated desktop-pet workflow to the first stable release.
+- Requires the universal macOS helper to be Developer ID-signed with Hardened Runtime and a secure timestamp.
+- Adds scripted Apple notarization, ticket stapling, Gatekeeper verification, and stable-release enforcement.
+- Rebrands the helper bundle as Nailong Desktop Pet under the community-owned bundle identifier.
+
 ## 0.1.0-alpha.2
 
 - Rebuilds all five bundled characters as Hatch v1 nine-state, 57-frame animated atlases with strict transparent PNG output.

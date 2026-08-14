@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { platform } from 'node:process'
 import { dirname, join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -6,12 +6,17 @@ import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
-const canonicalLogo = readFileSync(resolve(root, '../ui-primitives/src/FishLogo.tsx'), 'utf8')
-const pathData = canonicalLogo.match(/<path d="([^"]+)" fill="currentColor"\/>/u)?.[1]
-if (pathData === undefined) throw new Error('canonical DeepSeek whale path was not found')
 const artwork = resolve(root, 'native/assets/deepseek-whale.svg')
-mkdirSync(dirname(artwork), { recursive: true })
-writeFileSync(artwork, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23.16 17.04"><path d="${pathData}" fill="#000"/></svg>\n`)
+const canonicalLogoPath = resolve(root, '../ui-primitives/src/FishLogo.tsx')
+if (existsSync(canonicalLogoPath)) {
+  const canonicalLogo = readFileSync(canonicalLogoPath, 'utf8')
+  const pathData = canonicalLogo.match(/<path d="([^"]+)" fill="currentColor"\/>/u)?.[1]
+  if (pathData === undefined) throw new Error('canonical DeepSeek whale path was not found')
+  mkdirSync(dirname(artwork), { recursive: true })
+  writeFileSync(artwork, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23.16 17.04"><path d="${pathData}" fill="#000"/></svg>\n`)
+} else if (!existsSync(artwork)) {
+  throw new Error('packaged DeepSeek whale artwork is missing')
+}
 
 if (platform !== 'darwin') process.exit(0)
 
@@ -24,13 +29,14 @@ writeFileSync(plist, `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
 <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
-<key>CFBundleDisplayName</key><string>DeepSeek Pet</string>
+<key>CFBundleDisplayName</key><string>Nailong Desktop Pet</string>
 <key>CFBundleExecutable</key><string>deepseek-pet</string>
-<key>CFBundleIdentifier</key><string>ai.deepseek.harness.desktop-pet</string>
+<key>CFBundleIdentifier</key><string>io.github.2002yxy.dsh-nailong-desktop-pet</string>
 <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
-<key>CFBundleName</key><string>DeepSeek Pet</string>
+<key>CFBundleName</key><string>Nailong Pet</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>1</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>LSUIElement</key><true/>
 <key>NSHighResolutionCapable</key><true/>
