@@ -4,7 +4,7 @@ import { accessSync, constants, readFileSync } from 'node:fs'
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import type { Context } from '@deepseek-ai/cordis'
-import type { NativePetCommand, NativePetStateCommand } from './native-contract.ts'
+import type { NativePetAssetCommand, NativePetCommand, NativePetStateCommand } from './native-contract.ts'
 import { isPetPresetId, PET_PRESET_FILE_BY_ID, type PetPresetId } from './presets.ts'
 
 const ROUTE = '/api/desktop-pet-native'
@@ -14,7 +14,6 @@ const EXECUTABLE = fileURLToPath(new URL(
   '../native/macos-universal/DeepSeekPet.app/Contents/MacOS/deepseek-pet',
   import.meta.url,
 ))
-const DEFAULT_ARTWORK = fileURLToPath(new URL('../native/assets/deepseek-whale.svg', import.meta.url))
 const PRESET_DIRECTORY = fileURLToPath(new URL('../native/assets/presets', import.meta.url))
 const HARNESS_BUNDLE_ID = 'com.google.Chrome.app.hgiemfgfjhalibdoboikeiepnnjapnpc'
 
@@ -54,14 +53,20 @@ function isState(value: unknown): value is NativePetStateCommand {
     && (row.activity === 'idle' || row.activity === 'running'
       || row.activity === 'attention' || row.activity === 'completed')
     && Number.isSafeInteger(row.activityCount)
+}
+
+function isAsset(value: unknown): value is NativePetAssetCommand {
+  if (value === null || typeof value !== 'object') return false
+  const row = value as Partial<NativePetAssetCommand>
+  return row.type === 'asset'
     && isPetPresetId(row.presetId)
-    && (row.customImageDataUrl === undefined
-      || (typeof row.customImageDataUrl === 'string'
-        && /^data:image\/(?:png|webp|jpeg|jpg|gif|avif|bmp);base64,/u.test(row.customImageDataUrl)))
+    && (row.customSpritesheetDataUrl === undefined
+      || (typeof row.customSpritesheetDataUrl === 'string'
+        && /^data:image\/(?:png|webp);base64,/u.test(row.customSpritesheetDataUrl)))
 }
 
 function isCommand(value: unknown): value is NativePetCommand {
-  return isState(value)
+  return isState(value) || isAsset(value)
     || (value !== null && typeof value === 'object'
       && (value as { type?: unknown }).type === 'reset-position')
 }
@@ -80,14 +85,12 @@ export class NativePetHost {
     if (process.platform !== 'darwin' || this.child !== undefined) return
     try {
       accessSync(EXECUTABLE, constants.X_OK)
-      accessSync(DEFAULT_ARTWORK, constants.R_OK)
       accessSync(PRESET_DIRECTORY, constants.R_OK)
     } catch {
       this.ctx.logger.warn('desktop-pet: native macOS companion is not built; using the in-Harness fallback')
       return
     }
     const child = spawn(EXECUTABLE, [
-      '--artwork', DEFAULT_ARTWORK,
       '--preset-directory', PRESET_DIRECTORY,
       '--harness-bundle-id', HARNESS_BUNDLE_ID,
     ], { stdio: ['pipe', 'pipe', 'pipe'] })

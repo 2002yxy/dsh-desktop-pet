@@ -12,7 +12,7 @@ interface DraftStatusResponse {
     readonly id?: string
     readonly name?: string
     readonly description?: string
-    readonly dataUrl?: string
+    readonly spritesheetDataUrl?: string
     readonly size?: number
     readonly motion?: PetMotion
   }
@@ -47,7 +47,7 @@ export async function readPetDraft(id: string): Promise<{
   const result = body.result
   if (body.status !== 'ready' || result === undefined
     || result.id !== id || typeof result.name !== 'string'
-    || typeof result.description !== 'string' || typeof result.dataUrl !== 'string'
+    || typeof result.description !== 'string' || typeof result.spritesheetDataUrl !== 'string'
     || typeof result.size !== 'number'
     || (result.motion !== 'system' && result.motion !== 'full' && result.motion !== 'still')) {
     return { status: 'pending' }
@@ -58,7 +58,7 @@ export async function readPetDraft(id: string): Promise<{
       id,
       name: result.name,
       description: result.description,
-      image: { name: `${result.name}.png`, dataUrl: result.dataUrl },
+      sprite: { name: `${result.name}.png`, dataUrl: result.spritesheetDataUrl, format: 'hatch-v1' },
       status: 'ready',
       size: result.size,
       motion: result.motion,

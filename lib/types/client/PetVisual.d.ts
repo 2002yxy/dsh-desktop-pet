@@ -1,9 +1,12 @@
+import { type PetAnimationState } from '../animation.ts';
 import { type PetPresetId } from '../presets.ts';
-import type { CustomPetImage } from './store.ts';
-/** Render the exact shipped DeepSeek whale mark or the user's validated raster. */
-export declare function PetVisual({ customImage, presetId, size }: {
-    customImage: CustomPetImage | undefined;
+import type { CustomPetImage, CustomPetSprite, PetMotion } from './store.ts';
+/** Play one Hatch v1 atlas; source previews are the only remaining static path. */
+export declare function PetVisual({ customSprite, previewImage, presetId, state, motion, }: {
+    customSprite?: CustomPetSprite | undefined;
+    previewImage?: CustomPetImage | undefined;
     presetId?: PetPresetId;
-    size: number;
+    state?: PetAnimationState;
+    motion?: PetMotion;
 }): import("react").JSX.Element;
 //# sourceMappingURL=PetVisual.d.ts.map

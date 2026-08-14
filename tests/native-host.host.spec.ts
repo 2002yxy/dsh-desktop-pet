@@ -15,7 +15,7 @@ afterEach(async () => {
 
 describe('ui-pet native Host half', () => {
   it('declares the native, skill, and install-tool dependencies', () => {
-    expect(inject).toEqual(['agents', 'webServer', 'skills', 'tools'])
+    expect(inject).toEqual(['agents', 'credentials', 'webServer', 'skills', 'tools'])
   })
 
   it('reserves invariant ownership', async () => {
@@ -52,23 +52,31 @@ describe('ui-pet native Host half', () => {
     expect(accepted.status).toBe(200)
     expect(send).toHaveBeenCalledWith({ type: 'reset-position' })
 
-    const jpegState = {
+    const state = {
       type: 'state', enabled: true, size: 80, motion: 'system', activity: 'idle', activityCount: 0,
-      presetId: 'deepseek-whale', customImageDataUrl: 'data:image/jpeg;base64,/9j/',
     }
-    const acceptedJpeg = await fetch(`${origin}/api/desktop-pet-native`, {
+    const acceptedState = await fetch(`${origin}/api/desktop-pet-native`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', origin, 'sec-fetch-site': 'same-origin' },
-      body: JSON.stringify(jpegState),
+      body: JSON.stringify(state),
     })
-    expect(acceptedJpeg.status).toBe(200)
-    expect(send).toHaveBeenCalledWith(jpegState)
+    expect(acceptedState.status).toBe(200)
+    expect(send).toHaveBeenCalledWith(state)
 
-    const asset = await fetch(`${origin}/api/desktop-pet-assets/whale-thinking.png`)
+    const assetCommand = { type: 'asset', presetId: 'deepseek-whale', customSpritesheetDataUrl: 'data:image/webp;base64,UklGRg==' }
+    const acceptedAsset = await fetch(`${origin}/api/desktop-pet-native`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin, 'sec-fetch-site': 'same-origin' },
+      body: JSON.stringify(assetCommand),
+    })
+    expect(acceptedAsset.status).toBe(200)
+    expect(send).toHaveBeenCalledWith(assetCommand)
+
+    const asset = await fetch(`${origin}/api/desktop-pet-assets/whale-thinking-atlas.png`)
     expect(asset.status).toBe(200)
     expect(asset.headers.get('content-type')).toBe('image/png')
     const assetBytes = new Uint8Array(await asset.arrayBuffer())
-    expect([...assetBytes.slice(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10])
+    expect([...assetBytes.slice(0, 4)]).toEqual([0x89, 0x50, 0x4e, 0x47])
 
     const missingAsset = await fetch(`${origin}/api/desktop-pet-assets/not-a-preset.png`)
     expect(missingAsset.status).toBe(404)
@@ -83,7 +91,7 @@ describe('ui-pet native Host half', () => {
       body: JSON.stringify({ type: 'reset-position' }),
     })
     expect(rejected.status).toBe(403)
-    expect(send).toHaveBeenCalledTimes(2)
+    expect(send).toHaveBeenCalledTimes(3)
     dispose()
   })
 })

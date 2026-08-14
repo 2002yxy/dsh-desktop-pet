@@ -40,6 +40,7 @@ export declare const zh: {
     readonly makePet: "制作桌宠";
     readonly creating: "制作中…";
     readonly creatingDescription: "等待你在新任务中确认并发送";
+    readonly removePet: "移除 {name}";
     readonly failed: "制作失败";
     readonly creationFailed: "无法创建桌宠制作任务，请重试";
     readonly restored: "已恢复 deepseek";

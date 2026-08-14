@@ -39,10 +39,6 @@
   transition: transform .2s cubic-bezier(.2, .8, .2, 1);
 }
 
-.pet:hover {
-  animation: pet-hover 1.45s ease-in-out infinite;
-}
-
 .pet:active {
   cursor: grabbing;
 }
@@ -116,25 +112,6 @@
   background: var(--dsw-alias-state-success-primary);
 }
 
-.petCluster[data-status='idle'] .artwork {
-  animation: pet-float 4.8s ease-in-out infinite;
-}
-
-.petCluster[data-status='running'] .artwork {
-  animation: pet-swim 1.35s ease-in-out infinite;
-}
-
-.petCluster[data-status='attention'] .artwork {
-  animation: pet-attention .78s ease-in-out infinite;
-}
-
-.petCluster[data-status='completed'] .artwork {
-  animation: pet-celebrate 1.15s ease-in-out 2;
-}
-
-.petCluster[data-motion='still'] .artwork {
-  animation: none;
-}
 
 .tray {
   --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
@@ -267,34 +244,6 @@
   margin: 0;
   padding: 18px 14px;
   text-align: center;
-}
-
-@keyframes pet-float {
-  0%, 100% { transform: translateY(1px) rotate(-1deg); }
-  50% { transform: translateY(-5px) rotate(1deg); }
-}
-
-@keyframes pet-swim {
-  0%, 100% { transform: translateX(-2px) rotate(-3deg); }
-  50% { transform: translateX(3px) rotate(3deg); }
-}
-
-@keyframes pet-attention {
-  0%, 100% { transform: translateY(0) rotate(0); }
-  38% { transform: translateY(-7px) rotate(-4deg); }
-  62% { transform: translateY(-2px) rotate(4deg); }
-}
-
-@keyframes pet-celebrate {
-  0%, 100% { transform: scale(1) rotate(0); }
-  35% { transform: scale(1.1) rotate(-6deg); }
-  68% { transform: scale(1.04) rotate(6deg); }
-}
-
-@keyframes pet-hover {
-  0%, 100% { transform: translateY(-2px) scale(1.055) rotate(0); }
-  35% { transform: translateY(-4px) scale(1.08) rotate(-2.5deg); }
-  68% { transform: translateY(-2px) scale(1.065) rotate(2deg); }
 }
 
 @media (prefers-reduced-motion: reduce) {

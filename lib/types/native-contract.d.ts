@@ -9,13 +9,16 @@ export interface NativePetStateCommand {
     readonly motion: NativePetMotion;
     readonly activity: NativePetActivity;
     readonly activityCount: number;
+}
+export interface NativePetAssetCommand {
+    readonly type: 'asset';
     readonly presetId: PetPresetId;
-    readonly customImageDataUrl?: string;
+    readonly customSpritesheetDataUrl?: string;
 }
 export interface NativePetResetPositionCommand {
     readonly type: 'reset-position';
 }
-export type NativePetCommand = NativePetStateCommand | NativePetResetPositionCommand;
+export type NativePetCommand = NativePetStateCommand | NativePetAssetCommand | NativePetResetPositionCommand;
 export interface NativePetCapability {
     readonly available: boolean;
     readonly scope: 'desktop' | 'harness';

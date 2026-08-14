@@ -10,8 +10,9 @@ import { PetVisual } from './PetVisual.tsx'
 import { detectNativePet, syncNativePet } from './native-bridge.ts'
 import { readPetDraft } from './pet-workflow.ts'
 import { DEFAULT_PET_PRESET_ID } from '../presets.ts'
+import { animationStateForActivity, type PetAnimationState } from '../animation.ts'
 import { petActivityOf, statusLocaleKey, type PetActivityStatus } from './session-state.ts'
-import type { createPetStore } from './store.ts'
+import { customPetsOf, type createPetStore } from './store.ts'
 import css from './PetOverlay.module.css'
 
 /** Registration-side actions that cross from the shell into the pet. */
@@ -44,12 +45,13 @@ export function PetOverlay({ actions, openSession, t, useSessions, useStore }: P
   const settings = useStore(state => state)
   const [drag, setDrag] = useState<DragState>()
   const [dragDirection, setDragDirection] = useState<'left' | 'right'>()
+  const [hovering, setHovering] = useState(false)
   const [trayOpen, setTrayOpen] = useState(false)
   const [nativeMode, setNativeMode] = useState<'checking' | 'native' | 'web'>('checking')
   const position = drag ?? { x: settings.x, y: settings.y }
 
   useEffect(() => {
-    const pending = settings.customPets.filter(pet => pet.status === 'creating')
+    const pending = customPetsOf(settings).filter(pet => pet.status === 'creating')
     if (pending.length === 0) return
     let live = true
     const poll = async (): Promise<void> => {
@@ -79,16 +81,23 @@ export function PetOverlay({ actions, openSession, t, useSessions, useStore }: P
   useEffect(() => {
     if (nativeMode !== 'native') return
     void syncNativePet({
+      type: 'asset',
+      presetId: settings.presetId ?? DEFAULT_PET_PRESET_ID,
+      ...(settings.customSprite === undefined ? {} : { customSpritesheetDataUrl: settings.customSprite.dataUrl }),
+    })
+  }, [nativeMode, settings.customSprite, settings.presetId])
+
+  useEffect(() => {
+    if (nativeMode !== 'native') return
+    void syncNativePet({
       type: 'state',
       enabled: settings.enabled,
       size: settings.size,
       motion: settings.motion,
       activity: activity.status,
       activityCount: activity.sessions.length,
-      presetId: settings.presetId ?? DEFAULT_PET_PRESET_ID,
-      ...(settings.customImage === undefined ? {} : { customImageDataUrl: settings.customImage.dataUrl }),
     })
-  }, [activity.sessions.length, activity.status, nativeMode, settings])
+  }, [activity.sessions.length, activity.status, nativeMode, settings.enabled, settings.motion, settings.size])
 
   useEffect(() => {
     if (!trayOpen) return
@@ -168,6 +177,9 @@ export function PetOverlay({ actions, openSession, t, useSessions, useStore }: P
   }
 
   const statusLabel = t(statusLocaleKey(activity.status))
+  const visualState: PetAnimationState = dragDirection === 'left'
+    ? 'running-left'
+    : dragDirection === 'right' ? 'running-right' : hovering ? 'waving' : animationStateForActivity(activity.status)
   return (
     <div ref={rootRef} className={css.root} data-pet-root>
       <div
@@ -228,12 +240,15 @@ export function PetOverlay({ actions, openSession, t, useSessions, useStore }: P
             title={statusLabel}
             onPointerDown={onPointerDown}
             onClick={onPetClick}
+            onMouseEnter={() => { setHovering(true) }}
+            onMouseLeave={() => { setHovering(false) }}
           >
             <span className={css.artwork}>
               <PetVisual
-                customImage={settings.customImage}
+                customSprite={settings.customSprite}
                 presetId={settings.presetId ?? DEFAULT_PET_PRESET_ID}
-                size={settings.size}
+                state={visualState}
+                motion={settings.motion}
               />
             </span>
           </button>
