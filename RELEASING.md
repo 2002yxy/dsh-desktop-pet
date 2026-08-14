@@ -15,7 +15,7 @@ This repository is packaged for the DeepSeek Harness community convention: a pub
 
 ## GitHub repository setup
 
-1. Create a public repository named `dsh-desktop-pet`.
+1. Create a public repository named `dsh-nailong-desktop-pet`.
 2. Push this directory as the repository root.
 3. Add the repository topic `dsh-plugin`. Optional additional topics: `deepseek-harness`, `desktop-pet`, `macos`.
 4. Keep the default branch buildable and do not commit local Harness configuration, uploaded characters, signing credentials, or private certificates.
@@ -33,7 +33,7 @@ The release notes should include compatibility, macOS signing status, known limi
 Pinned install command after publication:
 
 ```sh
-dsh plugin --profile web add github:2002yxy/dsh-desktop-pet#v0.1.0-alpha.1
+dsh plugin --profile web add github:2002yxy/dsh-nailong-desktop-pet#v0.1.0-alpha.1
 ```
 
 Rollback/removal command:

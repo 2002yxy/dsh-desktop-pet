@@ -4,11 +4,11 @@
   "version": "0.1.0-alpha.1",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/2002yxy/dsh-desktop-pet.git"
+    "url": "git+https://github.com/2002yxy/dsh-nailong-desktop-pet.git"
   },
-  "homepage": "https://github.com/2002yxy/dsh-desktop-pet#readme",
+  "homepage": "https://github.com/2002yxy/dsh-nailong-desktop-pet#readme",
   "bugs": {
-    "url": "https://github.com/2002yxy/dsh-desktop-pet/issues"
+    "url": "https://github.com/2002yxy/dsh-nailong-desktop-pet/issues"
   },
   "type": "module",
   "main": "lib/index.js",
@@ -82,6 +82,7 @@
     "@deepseek-ai/dsh-client-ui-settings": "*",
     "@deepseek-ai/dsh-client-ui-settings-plugins": "*",
     "@deepseek-ai/dsh-client-ui-slots": "*",
+    "@deepseek-ai/dsh-credentials": "*",
     "@deepseek-ai/dsh-host-webserver": "*",
     "@deepseek-ai/dsh-invariants": "*",
     "@deepseek-ai/dsh-session": "*",
@@ -119,6 +120,9 @@
     "@deepseek-ai/dsh-client-ui-slots": {
       "optional": true
     },
+    "@deepseek-ai/dsh-credentials": {
+      "optional": true
+    },
     "@deepseek-ai/dsh-host-webserver": {
       "optional": true
     },
@@ -142,13 +146,14 @@
     "lib/client.js.map",
     "lib/types/**/*.d.ts",
     "native/assets/**/*.svg",
-    "native/assets/presets/*.png",
+    "native/assets/presets/*.webp",
     "native/macos/*.swift",
     "native/macos-universal/DeepSeekPet.app/**/*",
     "skills/create-desktop-pet/SKILL.md",
     "skills/create-desktop-pet/agents/openai.yaml",
     "src/**/*",
     "scripts/build-native.mjs",
+    "scripts/build-preset-sprites.mjs",
     "scripts/verify-release.mjs",
     "cordis.patch.yml",
     "CHANGELOG.md",

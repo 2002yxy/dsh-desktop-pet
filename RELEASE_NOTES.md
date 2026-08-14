@@ -1,6 +1,6 @@
-# v0.1.0-alpha.1
+# Nailong Desktop Pet · v0.1.0-alpha.1
 
-This is the first public preview of `dsh-desktop-pet`, an unofficial community plugin for DeepSeek Harness.
+This is the first public preview of Nailong Desktop Pet, an unofficial community plugin for DeepSeek Harness. Nailong (奶龙) is the project's lead character and visual identity.
 
 ## Highlights
 
@@ -13,7 +13,7 @@ This is the first public preview of `dsh-desktop-pet`, an unofficial community p
 ## Install
 
 ```sh
-dsh plugin --profile web add github:2002yxy/dsh-desktop-pet#v0.1.0-alpha.1
+dsh plugin --profile web add github:2002yxy/dsh-nailong-desktop-pet#v0.1.0-alpha.1
 ```
 
 Restart DeepSeek Harness if the plugin does not appear immediately.

@@ -1,8 +1,8 @@
-# dsh-desktop-pet
+# Nailong Desktop Pet · dsh-nailong-desktop-pet
 
 English | [中文](README.zh.md)
 
-An unofficial, customizable desktop-pet community plugin for DeepSeek Harness. This repository is an early Alpha intended for feedback and iterative releases.
+An unofficial, customizable **Nailong (奶龙) desktop-pet** community plugin for DeepSeek Harness. Nailong is the lead character and visual identity of the project, with the DeepSeek whale and other companion presets included. This repository is an early Alpha intended for feedback and iterative releases.
 
 On macOS, the plugin launches a transparent, borderless AppKit companion that can move across applications and Spaces. On other platforms, it falls back to a transparent pet inside the Harness window. The plugin also adds a **Desktop Pet** page under **Settings > Plugins**.
 
@@ -17,7 +17,7 @@ dsh plugin --profile web add ./dsh-desktop-pet-0.1.0-alpha.1.tgz
 After this repository has been published and tagged, install the pinned GitHub release:
 
 ```sh
-dsh plugin --profile web add github:2002yxy/dsh-desktop-pet#v0.1.0-alpha.1
+dsh plugin --profile web add github:2002yxy/dsh-nailong-desktop-pet#v0.1.0-alpha.1
 ```
 
 Pinning the tag is strongly recommended because DeepSeek Harness and this plugin are both still evolving. Restart Harness after installation if the plugin does not appear immediately.
@@ -33,7 +33,7 @@ See [COMPATIBILITY.md](COMPATIBILITY.md) before installing.
 ## What it does
 
 - Shows or hides a desktop pet from the high-frequency control at the top of the plugin page.
-- Ships five presets: the DeepSeek whale, Nailong, Naihuang, Jinglong, and Naijing.
+- Puts Nailong (奶龙) at the center of the experience and ships four additional presets: the DeepSeek whale, Naihuang, Jinglong, and Naijing.
 - Supports per-character size and motion settings, transparent artwork, hover animation, directional drag animation, and saved position.
 - Summarizes Harness task state as waiting for input, unread completion, running, or idle.
 - Lets users create a custom pet from PNG, JPEG, WebP, GIF, AVIF, or BMP.

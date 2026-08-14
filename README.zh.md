@@ -1,8 +1,8 @@
-# dsh-desktop-pet
+# 奶龙桌宠 · dsh-nailong-desktop-pet
 
 [English](README.md) | 中文
 
-一个非官方、支持自定义角色的 DeepSeek Harness 社区桌宠插件。当前版本是用于收集反馈并持续迭代的早期 Alpha。
+一个以 **奶龙** 为核心角色与视觉符号、支持自定义角色的非官方 DeepSeek Harness 社区桌宠插件。除奶龙外，也预置 DeepSeek 小鲸鱼及其他陪伴角色。当前版本是用于收集反馈并持续迭代的早期 Alpha。
 
 在 macOS 上，插件会启动透明、无边框的 AppKit 原生悬浮桌宠，可跨应用、跨桌面空间移动；在其他平台上，会降级为 Harness 窗口内的透明桌宠。插件同时会在 **设置 > 插件** 中增加“桌宠”页面。
 
@@ -17,7 +17,7 @@ dsh plugin --profile web add ./dsh-desktop-pet-0.1.0-alpha.1.tgz
 仓库公开并创建 tag 后，可按固定版本从 GitHub 安装：
 
 ```sh
-dsh plugin --profile web add github:2002yxy/dsh-desktop-pet#v0.1.0-alpha.1
+dsh plugin --profile web add github:2002yxy/dsh-nailong-desktop-pet#v0.1.0-alpha.1
 ```
 
 建议始终固定 tag，因为 DeepSeek Harness 和本插件都还在快速迭代。如果安装后没有立即出现，请重启 Harness。
@@ -33,7 +33,7 @@ dsh plugin --profile web remove dsh-desktop-pet
 ## 已有能力
 
 - 在插件页顶部通过高频开关显示或隐藏桌宠。
-- 预置 DeepSeek 小鲸鱼、奶龙、奶黄、鲸龙和奶鲸五个角色。
+- 以奶龙作为项目主角色，并预置 DeepSeek 小鲸鱼、奶黄、鲸龙和奶鲸四个陪伴角色。
 - 支持每个角色独立设置大小与动态效果，并支持透明背景、Hover 动效、左右拖动动效和位置记忆。
 - 将 Harness 任务状态归纳为等待用户处理、未读完成、运行中和待命。
 - 自定义制作支持 PNG、JPEG、WebP、GIF、AVIF 和 BMP。
